@@ -9,7 +9,7 @@ Clone [https://github.com/byu-transpolab/activitysim](https://github.com/byu-tra
 Setting up conda
 ------------
 
-We have set up populationsim and activitysim to use [conda](https://conda.io). Because of some oddities with how the supercomputer works, a few steps are needed to set everything up right. There is a script in `wfrc_asim_scenario` called `conda_setup.sh`. Run that from the terminal (`source conda_setup.sh`), and it should set everything up correctly. This updates `.bashrc` and `.bash_profile` as well as creating the two needed conda environments: `popsim` and ASIM_DEV`.
+We have set up populationsim and activitysim to use [conda](https://conda.io). Because of some oddities with how the supercomputer works, a few steps are needed to set everything up right. There is a script in `wfrc_asim_scenario` called `conda_setup.sh`. Run that from the terminal (`source conda_setup.sh`), and it should set everything up correctly. This updates `.bashrc` and `.bash_profile` as well as creating the two needed conda environments: `popsim` and `ASIM_DEV`.
 
 Running populationsim
 ============
