@@ -3,12 +3,10 @@ Preparation
 
 Getting the code
 ------------
-
 Clone [https://github.com/byu-transpolab/activitysim](https://github.com/byu-transpolab/activitysim) onto the login node on the supercomputer, wherever is convenient. Then, *inside* that new local directory, clone [this repository](https://github.com/byu-transpolab/wfrc_asim_scenario). The `wfrc_asim_scenario` directory is in the `.gitignore` of the activitysim repository, so there shouldn't be any issues with further commits if needed.
 
 Setting up conda
 ------------
-
 We have set up populationsim and activitysim to use [conda](https://conda.io). Because of some oddities with how the supercomputer works, a few steps are needed to set everything up right. There is a script in `wfrc_asim_scenario` called `conda_setup.sh`. Source that from the terminal (`source conda_setup.sh`), and it should set everything up correctly. This updates `.bashrc` and `.bash_profile` as well as creating the two needed conda environments: `popsim` and `ASIM_DEV`.
 
 Running the code
@@ -16,9 +14,10 @@ Running the code
 
 Populationsim
 ------------
-
 In the newly-cloned `wfrc_asim_scenario` directory, there is a `populationSim.sh` script. Source this in a terminal (you can do this on a login node), and everything should work. This script runs `tar_make()`, runs popsim, builds the skims, and creates an output directory for activitysim. If it doesn't work, you can try running the commands in `populationSim.sh` and `tar_make()` manually, sometimes that works better.
 
 Activitysim
 ------------
-There is also
+There is also a `asim.sh` script. This can be modified of course, but should be set up to use the outputs of populationsim already. This should be run on a compute node (`sbatch asim.sh`) due to resource requirements, but small samples might work on a login node (no guarantees though). **BEFORE RUNNING ACTIVITYSIM**, make sure to check that `wfrc_asim_scenario/configs/settings.yaml` has all the parameters correct, in particular the household sample size. Also make sure that the number of cores specified in this file matches the number of cores requested in the sbatch script.
+
+The outputs of activitysim will be in the `output_activitysim` folder. From there they can be used in BEAM!
