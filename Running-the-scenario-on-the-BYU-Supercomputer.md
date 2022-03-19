@@ -18,7 +18,7 @@ In the newly-cloned `wfrc_asim_scenario` directory, there is a `populationSim.sh
 
 Activitysim
 ------------
-There is also an `activitysim.sh` script. This can be modified of course, but should be set up to use the outputs of populationsim already. This should be run on a compute node (`sbatch activitysim.sh`) due to resource requirements, but small samples might work on a login node (no guarantees though). **BEFORE RUNNING ACTIVITYSIM**, make sure to check that `wfrc_asim_scenario/configs/settings.yaml` has all the parameters correct, in particular the household sample size. Also make sure that the number of cores specified in this file matches the number of cores requested in the sbatch script.
+There is also an `activitysim_example.sh` script. This can be modified of course, but should be set up to use the outputs of populationsim already. This should be run on a compute node (`sbatch activitysim_example.sh`) due to resource requirements, but small samples might work on a login node (no guarantees though). **BEFORE RUNNING ACTIVITYSIM**, make sure to check that `wfrc_asim_scenario/configs/settings.yaml` has all the parameters correct, in particular the household sample size. Also make sure that the number of cores specified in this file matches the number of cores requested in the sbatch script.
 
 One thing to note is that in order for conda to work on a compute node, it might need to be told to run a login shell. This can be done in the shebang at the beginning of the sbatch script (e.g. `#!/bin/bash -l`).
 
