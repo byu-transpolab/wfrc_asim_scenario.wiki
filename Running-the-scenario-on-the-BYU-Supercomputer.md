@@ -30,6 +30,6 @@ The outputs of activitysim will be in the `output_activitysim` folder.
 
 Using BEAM
 =============
-The output files from activitysim need a bit of massaging to get them in a format BEAM will like. The `activitysim_to_beam.sh` script should do the trick. Source this in a terminal and everything should be good to go. The new files will be in the `input_beam` directory.
+The output files from activitysim need a bit of massaging to get them in a format BEAM will like. The `activitysim_to_beam.sh` script should do the trick. Source this in a terminal and everything should be good to go. The new files will be in the `data_beam` directory.
 
 ##I intend to do a bit of folder restructuring and then I'll write more##
