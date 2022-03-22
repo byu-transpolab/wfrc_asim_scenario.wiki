@@ -1,6 +1,8 @@
 Preparation
 ============
 
+**N.B.:** This guide requires running several scripts. You may run into a "permission denied" error with some of them, as some of the scripts run other scripts internally. If that is the case, you can fix it by running in a terminal `chmod +777 /path/to/file/with/errors` and that should fix it. Note that the file giving you an error is probably not the one you're running directly, but one called internally.
+
 Getting the code
 ------------
 Clone the [byu-transpolab/activitysim repository](https://github.com/byu-transpolab/activitysim) onto the login node on the supercomputer, wherever is convenient. Then, *inside* that new local directory, clone the [wfrc_asim_scenario repository](https://github.com/byu-transpolab/wfrc_asim_scenario). The `wfrc_asim_scenario` directory is in the `.gitignore` of the activitysim repository, so there shouldn't be any issues with further commits if needed.
