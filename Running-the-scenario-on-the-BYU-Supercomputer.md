@@ -24,4 +24,8 @@ There is also an `activitysim_example.sh` script. This can be modified of course
 
 One thing to note is that in order for conda to work on a compute node, it might need to be told to run a login shell. This can be done in the shebang at the beginning of the sbatch script (e.g. `#!/bin/bash -l`). This is provided in the example script.
 
-The outputs of activitysim will be in the `output_activitysim` folder. From there they can be used in BEAM.
+The outputs of activitysim will be in the `output_activitysim` folder.
+
+Using BEAM
+=============
+The output files from activitysim need a bit of massaging to get them in a format BEAM will like. ##to be continued after the conversion script is finalized. It's not too complicated of a script, mostly things like renaming columns and combining output files, etc.##
