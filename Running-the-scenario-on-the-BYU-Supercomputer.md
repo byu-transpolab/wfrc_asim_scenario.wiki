@@ -3,7 +3,7 @@ Preparation
 
 Getting the code
 ------------
-Clone [https://github.com/byu-transpolab/activitysim](https://github.com/byu-transpolab/activitysim) onto the login node on the supercomputer, wherever is convenient. Then, *inside* that new local directory, clone [this repository](https://github.com/byu-transpolab/wfrc_asim_scenario). The `wfrc_asim_scenario` directory is in the `.gitignore` of the activitysim repository, so there shouldn't be any issues with further commits if needed.
+Clone the [byu-transpolab/activitysim repository](https://github.com/byu-transpolab/activitysim) onto the login node on the supercomputer, wherever is convenient. Then, *inside* that new local directory, clone the [wfrc_asim_scenario repository](https://github.com/byu-transpolab/wfrc_asim_scenario). The `wfrc_asim_scenario` directory is in the `.gitignore` of the activitysim repository, so there shouldn't be any issues with further commits if needed.
 
 Setting up conda
 ------------
@@ -14,7 +14,7 @@ Running the code
 
 Populationsim
 ------------
-In the newly-cloned `wfrc_asim_scenario` directory, there is a `populationSim.sh` script. Source this in a terminal (you can do this on a login node), and everything should work. This script runs `tar_make()`, runs popsim, builds the skims, and creates an output directory for activitysim. If it doesn't work, you can try running the commands in `populationSim.sh` and `tar_make()` manually, sometimes that works better.
+In the newly-cloned `wfrc_asim_scenario` directory, there is a `populationSim.sh` script. Source this in a terminal (you can do this on a login node), and everything should work. This script runs `tar_make()`, runs popsim, builds the skims, and creates an output directory for activitysim. If it doesn't work, you can try running the commands in `populationSim.sh` (and `tar_make()`) manually, sometimes that works better.
 
 Activitysim
 ------------
@@ -22,6 +22,6 @@ There is also an `activitysim_example.sh` script. This can be modified of course
 
 **BEFORE RUNNING ACTIVITYSIM**, make sure to check that `wfrc_asim_scenario/configs/settings.yaml` has all the parameters correct, in particular the household sample size. Also make sure that the number of cores specified in this file matches the number of cores requested in the sbatch script.
 
-One thing to note is that in order for conda to work on a compute node, it might need to be told to run a login shell. This can be done in the shebang at the beginning of the sbatch script (e.g. `#!/bin/bash -l`).
+One thing to note is that in order for conda to work on a compute node, it might need to be told to run a login shell. This can be done in the shebang at the beginning of the sbatch script (e.g. `#!/bin/bash -l`). This is provided in the example script.
 
-The outputs of activitysim will be in the `output_activitysim` folder. From there they can be used in BEAM!
+The outputs of activitysim will be in the `output_activitysim` folder. From there they can be used in BEAM.
