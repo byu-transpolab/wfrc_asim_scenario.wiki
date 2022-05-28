@@ -8,23 +8,30 @@ scripts internally. If that is the case, you can fix it by running in a terminal
 file giving you an error is probably not the one you're running directly, but
 one called internally.
 
+Fun fact time: when logging in to the BYU supercomputer, whether via ssh or
+[viz.rc.byu.edu](https://viz.rc.byu.edu), the shell that is used is a login
+shell. This means that `~/.bashrc` will not be sourced, but `~/.bash_profile`
+will. It's not uncommon to have a line similar to `[[ -f ~/.bashrc ]] && source
+~/.bashrc` (which checks for a `.bashrc` file in `~` and sources it if found) in
+your `~/.bash_profile` (or vice-versa), and that may be beneficial here. In any
+case keep track of what is being put where; (especially in the case of `conda
+init` below) you may need to move/copy code from one to the other to get
+everything to work right.
+
+On compute nodes (e.g. when running SBATCH scripts), the shell is run
+non-interactively, so neither `~/.bashrc` nor `~/.bash_profile` are sourced. The
+shell can be forced to run as a login (and hence interactive) shell (via
+`#!/bin/bash -l`), or the non-interactive shell can be told to source a file by
+setting `BASH_ENV` to point to said file. The first way is currently implemented
+in the example script, but (**TODO**) the second approach may ultimately be
+better.
+
 Getting the code
 ------------
 Clone the [byu-transpolab/activitysim
 repository](https://github.com/byu-transpolab/activitysim) `git clone
 --recurse-submodules https://github.com/byu-transpolab/activitysim` onto the
 login node on the supercomputer, wherever is convenient.
-
-Fun fact time: when logging in to the BYU supercomputer, whether via ssh or
-[viz.rc.byu.edu](https://viz.rc.byu.edu), the shell that is used is a login
-shell. This means that `~/.bashrc` will not be sourced, but `~/.bash_profile`
-will. This is also true of compute nodes (as in when running SBATCH scripts).
-It's not uncommon to have a line similar to `[[ -f ~/.bashrc ]] && source
-~/.bashrc` (which checks for a `.bashrc` file in `~` and sources it if found) in
-your `~/.bash_profile` (or vice-versa), and that may be beneficial here. In any
-case keep track of what is being put where; (especially in the case of `conda
-init` below) you may need to move/copy code from one to the other to get
-everything to work right.
 
 Setting up conda
 ------------
@@ -74,9 +81,9 @@ specified in this file matches the number of cores requested in the sbatch
 script.
 
 One thing to note is that in order for conda to work on a compute node, it might
-need to be told to run a login shell. This can be done in the shebang at the
-beginning of the sbatch script (e.g. `#!/bin/bash -l`).  This is provided in the
-example script.
+need to be told to run a login shell (which will force `~/.bash_profile) to be
+sourced. This can be done in the shebang at the beginning of the sbatch script
+(e.g. `#!/bin/bash -l`).  This is provided in the example script.
 
 The outputs of activitysim will be in the `output_activitysim` folder.
 
