@@ -16,14 +16,16 @@ and `xml2`. There's a good chance you'll run into errors with the installation
 due to missing packages etc. in WSL. Most of the errors will look something
 like the following:
 
-    ------------ Missing dependencies ----------
-    The library libgdal is missing. The library can be found
-    in one of the following:
-    
-    deb: libgdal-devel libgdal (debian, ubuntu, etc.)
-    rpm: lib-gdal (fedora, rhel, etc.)
-    etc.
-    ---------------------------------------------
+```    
+------------ Missing dependencies ----------
+The library libgdal is missing. The library can be found
+in one of the following:
+
+deb: libgdal-devel libgdal (debian, ubuntu, etc.)
+rpm: lib-gdal (fedora, rhel, etc.)
+etc.
+---------------------------------------------
+```
 
 The exact wording is probably wrong since I'm typing this from memory, but
 there will be a text block that looks generally like this. It may be in the
