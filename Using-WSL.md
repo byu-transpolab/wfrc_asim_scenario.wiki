@@ -125,3 +125,15 @@ the `prepare_skims()` function). I believe this process needs to be done
 for `build_skims.sh`, `run_popsim.sh`, and `run_activitysim.sh`. Unfortunately,
 you'll have to alternate re-running `tar_make()` and these scripts manually
 each time you change something upstream.
+
+
+***
+
+
+I'm now looking at the code more closely, and I'm noticing a couple things that I think are incorrectly written. I'm not entirely sure since it's been a while, but you could try these changes if you run into errors.
+
+-   In `run_popsim.sh`, the `ASIM_DEV` environment is activated instead of `popsim`. This might work, but you might need to use `popsim`.
+-   You could try adding the line `#!/bin/bash -v` to the top of the three scripts, there's a chance this will make it work within the targets pipeline. Not sure though.
+-   The sourcing of `.bashrc` and `.bash_profile` (lines 5 and 8) are backwards based on the `if` statements in the scripts. This shouldn't matter since you made both anyway, and if you're running the scripts manually you can skip these lines entirely, but fixing this may make the scripts work in the targets pipeline.
+
+Not sure why these discrepancies, but it was probably just oversight on my part that happened to still work with the supercomputer setup.
