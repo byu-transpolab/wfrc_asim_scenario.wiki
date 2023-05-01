@@ -40,6 +40,8 @@ time; just keep installing the dependencies and eventually all the R packages
 will install. You might also need to run `sudo apt install build-essential`; in
 fact I'd recommend doing this first. You can exit out of R for now (`q()`).
 
+***
+
 Now install conda (still from within WSL):
 
     cd ~
@@ -59,6 +61,8 @@ if `conda` works now, it should. Then run `conda init`. It should list a bunch
 of files and say some are modified. Exit out of any WSL window(s) and re-open
 them, you should see a `(base)` at the start of the terminal prompt. If so,
 then conda is good to go!
+
+***
 
 With WSL open, now set up the two conda environments:
 
@@ -85,6 +89,8 @@ you're running scripts, create it with
 `conda env create --file=activitysim/conda-environments/activitysim-dev.yml --name ASIM_DEV` instead (make sure you `cd` to wherever the repository is first).
 You'll have to `conda remove --name ASIM_DEV --all` before remaking it. This
 way of creating the environment will take probably 10-15 minutes to run.
+
+***
 
 Now you
 need a Census API key. <https://api.census.gov/data/key_signup.html>. You might
@@ -126,9 +132,7 @@ for `build_skims.sh`, `run_popsim.sh`, and `run_activitysim.sh`. Unfortunately,
 you'll have to alternate re-running `tar_make()` and these scripts manually
 each time you change something upstream.
 
-
 ***
-
 
 I'm now looking at the code more closely, and I'm noticing a couple things that I think are incorrectly written. I'm not entirely sure since it's been a while, but you could try these changes if you run into errors.
 
